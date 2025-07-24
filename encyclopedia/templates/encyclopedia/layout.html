@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>{% block title %}{% endblock %}</title>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <link href="{% static 'encyclopedia/styles.css' %}" rel="stylesheet">
+    </head>
+    <body>
+        <div>
+            <div class="row">
+                <div class="sidebar col-lg-2 col-md-3">
+                    <h2>Wiki</h2>
+                    <form action="{% url 'search' %}" method="get" class="mb-3">
+                        <input class="form-control" type="text" name="q" placeholder="Search Encyclopedia">
+                    </form>
+                    <a href="{% url 'index' %}" class="btn btn-outline-primary w-100 mb-2">Home</a>
+                    <a href="{% url 'create' %}" class="btn btn-outline-primary w-100 mb-2">Create New Page</a>
+                    <a href="{% url 'random_page' %}" class="btn btn-outline-primary w-100">Random Page</a>
+                </div>
+                <div class="col-md-9 content">
+                    {% block body %}
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    </body>
+</html>          
